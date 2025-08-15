@@ -1,9 +1,11 @@
 import './Options.scss';
-import React, { Component } from 'react';
+import Button from '@mui/material/Button';
 import PropTypes from 'prop-types';
+import React, { Component } from 'react';
 import SliderOption from 'components/SliderOption';
 import SwitchOption from 'components/SwitchOption';
 import SwitchTextOption from 'components/SwitchTextOption';
+import { saveOptionsToLocalStorage } from 'util/LocalStorageUtil';
 
 /**
  * A component that allows the user to set password generation options.
@@ -99,6 +101,18 @@ class Options extends Component {
     });
   }
 
+  onSaveParameters() {
+    const { options } = this.props;
+    const success = saveOptionsToLocalStorage(options);
+    if (success) {
+      alert('Parameters saved successfully!');
+    } else {
+      alert(
+        'Failed to save parameters. Please check browser localStorage availability.',
+      );
+    }
+  }
+
   render() {
     const { options } = this.props;
     return (
@@ -171,6 +185,15 @@ class Options extends Component {
           textPlaceholder="!%@#"
           textHelperText="Enter symbols to use"
         />
+        <div className="save-parameters-container">
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={() => this.onSaveParameters()}
+          >
+            Save Parameters
+          </Button>
+        </div>
       </div>
     );
   }

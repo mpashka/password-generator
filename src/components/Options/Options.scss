@@ -96,3 +96,9 @@
     }
   }
 }
+
+.save-parameters-container {
+  display: flex;
+  justify-content: center;
+  margin-top: $base-spacing * 2;
+}

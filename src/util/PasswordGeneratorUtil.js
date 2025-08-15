@@ -76,10 +76,7 @@ export default class PasswordGeneratorUtil {
         new URL('./generate-password.worker.js', import.meta.url),
       );
       // Add a message event listener to handle messages from the worker
-      worker.addEventListener(
-        'message',
-        (event) => this.#handleWorkerMessage(worker, event),
-      );
+      worker.addEventListener('message', (event) => this.#handleWorkerMessage(worker, event));
 
       this.#workers.push(worker);
     }
@@ -120,9 +117,7 @@ export default class PasswordGeneratorUtil {
     });
 
     // Create a new array of promises for each worker to generate passwords
-    const promises = this.#workers.map(
-      (worker) => this.#generatePasswordOnWorker(worker, options, timeout, requestId),
-    );
+    const promises = this.#workers.map((worker) => this.#generatePasswordOnWorker(worker, options, timeout, requestId));
     this.#ongoingWorkerPromises.set(requestId, promises);
 
     // Wait for any of the promises to resolve and return the password, or catch and
@@ -232,8 +227,7 @@ export default class PasswordGeneratorUtil {
       // Create a new promise and store its resolve and reject handlers for the worker
       // and requestId
       const result = await new Promise((resolve, reject) => {
-        const handlersForRequest = this.#workerPromiseHandlers.get(requestId)
-          ?? new Map();
+        const handlersForRequest = this.#workerPromiseHandlers.get(requestId) ?? new Map();
         handlersForRequest.set(worker, { resolve, reject });
         this.#workerPromiseHandlers.set(requestId, handlersForRequest);
 

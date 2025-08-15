@@ -6,6 +6,7 @@ import {
 } from '@mui/material/styles';
 import React, { Component } from 'react';
 import classifyCharacter from 'util/classifyCharacter';
+import { loadOptionsFromLocalStorage } from 'util/LocalStorageUtil';
 import Options from 'components/Options';
 import PasswordGenerator from 'components/PasswordGenerator';
 import removeDuplicateCharacters from 'util/removeDuplicateCharacters';
@@ -31,17 +32,7 @@ export default class App extends Component {
   constructor() {
     super();
     this.state = {
-      options: {
-        passwordLength: 32,
-        minDigitProportion: 0.0,
-        minSymbolProportion: 0.0,
-        maxCaseVariance: 1.0,
-        useLowercase: true,
-        useUppercase: true,
-        useDigits: true,
-        useSymbols: true,
-        symbols: '!@#$%&*_?',
-      },
+      options: loadOptionsFromLocalStorage(),
     };
   }
 
